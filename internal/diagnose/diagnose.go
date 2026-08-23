@@ -120,5 +120,5 @@ func patternOf(name string) string {
 	if name == "" {
 		return "*"
 	}
-	return name + "-*"
+	return name + "*"
 }
