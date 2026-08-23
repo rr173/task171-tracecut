@@ -78,7 +78,7 @@ func NewAnalyzer() *Analyzer {
 		model.BpOrphan:             18,
 		model.BpTimeConflict:       24,
 		model.BpSamplingViolation:  30,
-		model.BpPropagationMissing: 30,
+		model.BpPropagationMissing: 27,
 		model.BpCycle:              42,
 	}}
 }
