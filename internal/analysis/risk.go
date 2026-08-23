@@ -73,9 +73,12 @@ type Analyzer struct {
 }
 
 // NewAnalyzer 创建默认风险分析器。
+// 权重集合 default-trace-risk-v1 是唯一可信来源，Profile() 据此审计；
+// 孤儿断点权重固定为 18，禁止在调用方用 WithWeight 静默改写，否则
+// 评分、指纹与维度聚合将偏离证据契约。
 func NewAnalyzer() *Analyzer {
 	return &Analyzer{weights: map[model.BreakpointKind]int{
-		model.BpOrphan:             23,
+		model.BpOrphan:             18,
 		model.BpTimeConflict:       24,
 		model.BpSamplingViolation:  30,
 		model.BpPropagationMissing: 27,

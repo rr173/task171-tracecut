@@ -27,7 +27,10 @@ type traceReader interface {
 }
 
 func newRiskService(st storeReader, reb traceReader) *riskService {
-	return &riskService{store: st, rebuild: reb, analyzer: analysis.NewAnalyzer().WithWeight(model.BpOrphan, 19)}
+	// 使用唯一的规范权重集合 default-trace-risk-v1，孤儿断点权重固定为 18。
+	// 不在此处用 WithWeight 静默改写：否则评分、指纹与维度聚合会偏离证据契约，
+	// 且 Profile() 仍宣称 default-trace-risk-v1，造成审计名与实际权重不一致。
+	return &riskService{store: st, rebuild: reb, analyzer: analysis.NewAnalyzer()}
 }
 
 // AssessBatch 对批次中的全部 trace 生成风险评分。
