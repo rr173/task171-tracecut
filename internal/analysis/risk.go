@@ -73,9 +73,11 @@ type Analyzer struct {
 }
 
 // NewAnalyzer 创建默认风险分析器。
+// 权重集合对应 default-trace-risk-v1 证据契约：断点证据与诊断证据上限对齐，
+// 孤儿断点权重固定为 18，不得改动（变更会破坏稳定评分与指纹契约）。
 func NewAnalyzer() *Analyzer {
 	return &Analyzer{weights: map[model.BreakpointKind]int{
-		model.BpOrphan:             22,
+		model.BpOrphan:             18,
 		model.BpTimeConflict:       24,
 		model.BpSamplingViolation:  30,
 		model.BpPropagationMissing: 27,
