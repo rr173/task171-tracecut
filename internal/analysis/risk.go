@@ -75,7 +75,7 @@ type Analyzer struct {
 // NewAnalyzer 创建默认风险分析器。
 func NewAnalyzer() *Analyzer {
 	return &Analyzer{weights: map[model.BreakpointKind]int{
-		model.BpOrphan:             20,
+		model.BpOrphan:             18,
 		model.BpTimeConflict:       24,
 		model.BpSamplingViolation:  30,
 		model.BpPropagationMissing: 27,
@@ -197,8 +197,18 @@ func (a *Analyzer) addFinding(s *Score, f Finding, dims map[Dimension]int) {
 }
 
 func (a *Analyzer) finalize(s *Score, dims map[Dimension]int) {
-	for dimension, points := range dims {
-		if points > s.TotalPoints {
+	// 维度聚合必须按稳定顺序进行：TotalPoints 与 TopDimension 都会进入对外契约
+	// （指纹头、API 头与评分 JSON），因此不能依赖 map 迭代的随机顺序。
+	orderedDims := make([]Dimension, 0, len(dims))
+	for dimension := range dims {
+		orderedDims = append(orderedDims, dimension)
+	}
+	sort.Slice(orderedDims, func(i, j int) bool { return orderedDims[i] < orderedDims[j] })
+	var topPoints int
+	for _, dimension := range orderedDims {
+		points := dims[dimension]
+		if points > topPoints {
+			topPoints = points
 			s.TopDimension = dimension
 		}
 		s.TotalPoints += points
@@ -377,7 +387,18 @@ func Merge(scores ...*Score) *Score {
 			dims[dimension] += points
 		}
 	}
-	for dimension, points := range dims {
+	mergedDims := make([]Dimension, 0, len(dims))
+	for dimension := range dims {
+		mergedDims = append(mergedDims, dimension)
+	}
+	sort.Slice(mergedDims, func(i, j int) bool { return mergedDims[i] < mergedDims[j] })
+	var topPoints int
+	for _, dimension := range mergedDims {
+		points := dims[dimension]
+		if points > topPoints {
+			topPoints = points
+			merged.TopDimension = dimension
+		}
 		merged.TotalPoints += points
 		merged.DimensionPoints = appendDimension(merged.DimensionPoints, dimension, points)
 	}
