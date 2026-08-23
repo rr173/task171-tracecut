@@ -73,11 +73,16 @@ type Analyzer struct {
 }
 
 // NewAnalyzer 创建默认风险分析器。
+//
+// 权重集合是稳定评分与证据契约的来源（Profile 暴露为 default-trace-risk-v1）。
+// 各断点权重须保持稳定：服务层可经 WithWeight 做单项调优（如 BpOrphan），
+// 但 BpSamplingViolation 必须保持 30，任何变体（如 35）都会导致采样维度分值与
+// 指纹偏离契约——参见 TestSamplingViolationWeightStable。
 func NewAnalyzer() *Analyzer {
 	return &Analyzer{weights: map[model.BreakpointKind]int{
 		model.BpOrphan:             18,
 		model.BpTimeConflict:       24,
-		model.BpSamplingViolation:  35,
+		model.BpSamplingViolation:  30,
 		model.BpPropagationMissing: 27,
 		model.BpCycle:              42,
 	}}
