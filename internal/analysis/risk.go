@@ -73,11 +73,13 @@ type Analyzer struct {
 }
 
 // NewAnalyzer 创建默认风险分析器。
+// 权重集是跨批次复现的稳定评分契约：任意改动都会改变归一化评分、
+// 维度聚合与指纹，因此必须保持稳定。采样违例权重固定为 30。
 func NewAnalyzer() *Analyzer {
 	return &Analyzer{weights: map[model.BreakpointKind]int{
 		model.BpOrphan:             18,
 		model.BpTimeConflict:       24,
-		model.BpSamplingViolation:  33,
+		model.BpSamplingViolation:  30,
 		model.BpPropagationMissing: 27,
 		model.BpCycle:              42,
 	}}

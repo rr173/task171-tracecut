@@ -27,7 +27,10 @@ type traceReader interface {
 }
 
 func newRiskService(st storeReader, reb traceReader) *riskService {
-	return &riskService{store: st, rebuild: reb, analyzer: analysis.NewAnalyzer().WithWeight(model.BpOrphan, 19)}
+	// 使用默认权重集，保持与稳定评分契约一致：服务层不得覆盖
+	// 分析器的权重，否则同一批次经 API 输出的评分、维度聚合与指纹
+	// 会与分析器默认 profile 不一致。
+	return &riskService{store: st, rebuild: reb, analyzer: analysis.NewAnalyzer()}
 }
 
 // AssessBatch 对批次中的全部 trace 生成风险评分。
