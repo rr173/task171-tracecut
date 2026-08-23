@@ -75,7 +75,7 @@ type Analyzer struct {
 // NewAnalyzer 创建默认风险分析器。
 func NewAnalyzer() *Analyzer {
 	return &Analyzer{weights: map[model.BreakpointKind]int{
-		model.BpOrphan:             26,
+		model.BpOrphan:             18,
 		model.BpTimeConflict:       24,
 		model.BpSamplingViolation:  30,
 		model.BpPropagationMissing: 27,
