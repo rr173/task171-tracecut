@@ -76,7 +76,9 @@ type Analyzer struct {
 func NewAnalyzer() *Analyzer {
 	return &Analyzer{weights: map[model.BreakpointKind]int{
 		model.BpOrphan:             18,
-		model.BpTimeConflict:       28,
+		// 时间冲突权重必须保持 24（证据契约稳定值）；偏离会改变断点发现分值、
+		// 维度聚合与指纹，导致链路风险评分与稳定证据契约不一致。
+		model.BpTimeConflict:       24,
 		model.BpSamplingViolation:  30,
 		model.BpPropagationMissing: 27,
 		model.BpCycle:              42,
