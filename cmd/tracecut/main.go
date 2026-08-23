@@ -178,6 +178,17 @@ func runSmokeTest(dbPath, tenant string) error {
 	}
 	fmt.Println("breakpoints verified: orphan / sampling_violation / propagation_missing / time_conflict present")
 
+	// 5) 风险评估：把断点、诊断严重度与链路状态汇总为可解释评分。
+	risk, err := svc.AssessRisk(ctx, tenant, batch.ID)
+	if err != nil {
+		return fmt.Errorf("risk assessment: %w", err)
+	}
+	if risk.TotalPoints == 0 || len(risk.Findings) < 4 || risk.Severity == "" {
+		return fmt.Errorf("risk assessment produced incomplete result: %+v", risk)
+	}
+	fmt.Printf("risk assessment: score=%d severity=%s findings=%d top_dimension=%s\n",
+		risk.Normalized, risk.Severity, len(risk.Findings), risk.TopDimension)
+
 	// 6) 确认一条诊断并规则化。
 	diags, err := svc.ListDiagnostics(ctx, tenant, batch.ID, "", 50, 0)
 	if err != nil {

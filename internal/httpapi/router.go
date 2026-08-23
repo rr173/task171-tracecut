@@ -46,6 +46,7 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("GET /api/batches/{id}/traces", s.handleListTraces)
 	s.mux.HandleFunc("GET /api/batches/{id}/breakpoints", s.handleListBreakpoints)
 	s.mux.HandleFunc("GET /api/batches/{id}/diagnostics", s.handleListDiagnostics)
+	s.mux.HandleFunc("GET /api/batches/{id}/risk", s.handleAssessRisk)
 
 	// 链路。
 	s.mux.HandleFunc("GET /api/traces/{traceID}", s.handleGetTraceView)

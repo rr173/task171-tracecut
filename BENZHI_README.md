@@ -52,6 +52,7 @@ docker run --rm --platform linux/amd64 my-project --smoke-test
   POST /api/rules/match
 - 恢复/统计：GET /api/recovery/status；POST /api/recovery/resume；
   GET /api/stats；GET /api/health
+- 风险：GET /api/batches/{id}/risk，返回按拓扑、时序、采样、传输和证据维度聚合的评分、指纹与建议。
 
 ## 组件版本
 

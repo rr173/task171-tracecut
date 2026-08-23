@@ -76,6 +76,7 @@ CGO_ENABLED=0 GOTOOLCHAIN=local "$GO_BIN" test  ./...
 | 恢复 | POST /api/recovery/resume | 恢复未完成批次 |
 | 统计 | GET /api/stats | 全局统计 |
 | 健康 | GET /api/health | 健康检查 |
+| 风险 | GET /api/batches/{id}/risk | 基于断点与诊断证据生成风险评分 |
 
 请求头 `X-Tenant-ID` 指定租户（默认 `default-tenant`）。
 

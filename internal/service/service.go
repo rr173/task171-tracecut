@@ -29,6 +29,7 @@ type Service struct {
 	recover *recoveryService
 	stats   *statsService
 	diag    *diagnoseService
+	risk    *riskService
 }
 
 // New 构造完整业务服务。
@@ -51,6 +52,7 @@ func New(st *store.Store) *Service {
 	svc.recover = newRecoveryService(st, reb)
 	svc.stats = newStatsService(st)
 	svc.diag = newDiagnoseService(st, dia, rul)
+	svc.risk = newRiskService(st, svc.rebuild)
 	return svc
 }
 

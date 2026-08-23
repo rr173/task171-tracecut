@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 
+	"task171-tracecut/internal/analysis"
 	"task171-tracecut/internal/ingest"
 	"task171-tracecut/internal/model"
 )
@@ -57,6 +58,11 @@ func (s *Service) RebuildAndClassify(ctx context.Context, tenantID, batchID stri
 // ChainOfTrace 返回单条 trace 的完整视图。
 func (s *Service) ChainOfTrace(ctx context.Context, tenantID, batchID, traceID string) (*TraceView, error) {
 	return s.rebuild.ChainOfTrace(ctx, tenantID, batchID, traceID)
+}
+
+// AssessRisk 对批次生成可解释的链路风险评分。
+func (s *Service) AssessRisk(ctx context.Context, tenantID, batchID string) (*analysis.Score, error) {
+	return s.risk.AssessBatch(ctx, tenantID, batchID)
 }
 
 // ListDiagnostics 列出批次诊断。
