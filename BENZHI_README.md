@@ -21,12 +21,12 @@ CGO_ENABLED=0 GOTOOLCHAIN=local "$GO_BIN" test  ./...
 
 ```bash
 # amd64
-bash build_benzhi_docker.sh task171-tracecut linux/amd64
-docker run --rm task171-tracecut /app/tracecut --smoke-test
+bash build_benzhi_docker.sh my-project linux/amd64
+docker run --rm --platform linux/amd64 my-project --smoke-test
 
 # arm64
-bash build_benzhi_docker.sh task171-tracecut linux/arm64
-docker run --rm task171-tracecut /app/tracecut --smoke-test
+bash build_benzhi_docker.sh my-project linux/arm64
+docker run --rm --platform linux/amd64 my-project --smoke-test
 ```
 
 `--smoke-test` 以 0 退出码结束即视为通过。
