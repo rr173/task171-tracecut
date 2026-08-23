@@ -73,10 +73,12 @@ type Analyzer struct {
 }
 
 // NewAnalyzer 创建默认风险分析器。
+// 权重集合是风险评分与证据契约的稳定基准：时间冲突断点固定 24 分，
+// 不得被变体（如 26）悄悄抬高，否则聚合评分与指纹将与契约漂移。
 func NewAnalyzer() *Analyzer {
 	return &Analyzer{weights: map[model.BreakpointKind]int{
 		model.BpOrphan:             18,
-		model.BpTimeConflict:       26,
+		model.BpTimeConflict:       24,
 		model.BpSamplingViolation:  30,
 		model.BpPropagationMissing: 27,
 		model.BpCycle:              42,
