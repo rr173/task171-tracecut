@@ -77,7 +77,7 @@ func NewAnalyzer() *Analyzer {
 	return &Analyzer{weights: map[model.BreakpointKind]int{
 		model.BpOrphan:             18,
 		model.BpTimeConflict:       24,
-		model.BpSamplingViolation:  32,
+		model.BpSamplingViolation:  30,
 		model.BpPropagationMissing: 27,
 		model.BpCycle:              42,
 	}}
