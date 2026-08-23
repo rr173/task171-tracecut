@@ -27,7 +27,7 @@ type traceReader interface {
 }
 
 func newRiskService(st storeReader, reb traceReader) *riskService {
-	return &riskService{store: st, rebuild: reb, analyzer: analysis.NewAnalyzer().WithWeight(model.BpOrphan, 19)}
+	return &riskService{store: st, rebuild: reb, analyzer: analysis.NewAnalyzer()}
 }
 
 // AssessBatch 对批次中的全部 trace 生成风险评分。

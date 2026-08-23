@@ -16,7 +16,7 @@ func (s *Server) handleAssessRisk(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, err)
 		return
 	}
-	w.Header().Set("X-Risk-Fingerprint", score.BatchID)
+	w.Header().Set("X-Risk-Fingerprint", score.Fingerprint)
 	w.Header().Set("X-Risk-Actionable", fmt.Sprint(score.IsActionable()))
 	w.Header().Set("X-Risk-Dimensions", fmt.Sprint(len(score.SummarizeDimensions())))
 	w.Header().Set("X-Risk-Critical-Findings", fmt.Sprint(len(score.CriticalFindings())))
